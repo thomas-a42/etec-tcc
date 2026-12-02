@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
 
     <script>
         tailwind.config = {
@@ -135,20 +137,24 @@
         </div>
     </header>
 
-    <!-- Sub-cabeçalho de Filtros Rápidos -->
-    <nav class="bg-white/80 border-b border-flax/60 py-2.5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-6 text-xs sm:text-sm overflow-x-auto whitespace-nowrap">
-            <a href="{{ url_for('public.busca') }}" class="text-bistre font-semibold hover:text-moss transition">Todos os Pets</a>
-            <a href="{{ url_for('public.busca', especie='cachorro') }}" class="text-bistre/75 hover:text-moss transition">🐶 Cachorros</a>
-            <a href="{{ url_for('public.busca', especie='gato') }}" class="text-bistre/75 hover:text-moss transition">🐱 Gatos</a>
-            <a href="{{ url_for('public.busca', idade_max=1) }}" class="text-bistre/75 hover:text-moss transition">🍼 Filhotes</a>
-            <a href="{{ url_for('public.busca', vacinado=1, castrado=1) }}" class="text-bistre/75 hover:text-moss transition">💚 Vacinados e Castrados</a>
-        </div>
-    </nav>
-
     <!-- Conteúdo Dinâmico -->
     <main class="flex-grow py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% if mensagens %}
+                    <div class="space-y-2 mb-6" aria-live="polite">
+                        {% for categoria, mensagem in mensagens %}
+                            <div class="rounded-xl border px-4 py-3 text-sm
+                                {% if categoria == 'erro' %}border-red-200 bg-red-50 text-red-800
+                                {% elif categoria == 'ok' %}border-green-200 bg-green-50 text-green-800
+                                {% else %}border-golden/40 bg-flax/30 text-bistre{% endif %}"
+                                role="{{ 'alert' if categoria == 'erro' else 'status' }}">
+                                {{ mensagem }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
             {% block content %}{% endblock %}
         </div>
     </main>
@@ -201,6 +207,7 @@
             }
         });
     </script>
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>
