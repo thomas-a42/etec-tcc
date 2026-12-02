@@ -25,7 +25,9 @@ Contas de exemplo (criadas pelo `seed.py`):
 | Papel   | E-mail             | Senha    | Entrar em        |
 |---------|--------------------|----------|------------------|
 | Usuário | user@adocao.local  | user123  | `/login`         |
+| Usuário | kayke@user         | kayke1   | `/login`         |
 | ONG     | ong@adocao.local   | ong123   | `/painel/login`  |
+| ONG     | kacique@ong        | kacique1 | `/painel/login`  |
 | Admin   | admin@adocao.local | admin123 | `/painel/login`  |
 
 Só criar um admin: `python seed.py admin EMAIL SENHA "Nome"`.
