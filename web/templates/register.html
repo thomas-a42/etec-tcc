@@ -1,65 +1,78 @@
 {% extends "base.html" %}
-{% block titulo %}{{ 'Cadastrar ONG' if tipo == 'ong' else 'Criar conta' }}{% endblock %}
+{% block title %}{{ 'Cadastrar ONG' if tipo == 'ong' else 'Criar conta' }} - AdoteSocrates{% endblock %}
 
-{% block conteudo %}
+{% block content %}
 {% set d = dados or {} %}
-<section class="auth-card auth-card--larga">
+<section class="{{ 'max-w-2xl' if tipo == 'ong' else 'max-w-md' }} mx-auto my-12 w-full bg-white p-8 rounded-3xl border border-flax/60 shadow-md">
   {% if tipo == 'ong' %}
-    <h1>Cadastrar ONG</h1>
-    <p class="muted">Após o cadastro, um administrador precisa verificar sua ONG antes de você publicar anúncios.</p>
-    <form method="post" class="form">
-      <label class="campo">Nome da ONG
-        <input name="nome" maxlength="150" required value="{{ d.nome or '' }}">
+    <div class="text-center mb-6">
+      <span class="inline-block bg-flax/60 text-bistre text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">Área da ONG</span>
+      <h1 class="text-2xl font-extrabold text-bistre">Cadastrar ONG</h1>
+      <p class="text-sm text-bistre/70 mt-2">Após o cadastro, você poderá acessar o painel. A publicação de anúncios depende da verificação por um administrador.</p>
+    </div>
+    <form method="post" class="space-y-4">
+      <label class="block text-xs font-bold text-bistre uppercase tracking-wide">Nome da ONG
+        <input name="nome" maxlength="150" required value="{{ d.nome or '' }}"
+               class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
       </label>
-      <label class="campo">E-mail
-        <input type="email" name="email" maxlength="255" required value="{{ d.email or '' }}">
+      <label class="block text-xs font-bold text-bistre uppercase tracking-wide">E-mail
+        <input type="email" name="email" maxlength="255" required value="{{ d.email or '' }}"
+               class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
       </label>
-      <label class="campo">Senha (mín. 6 caracteres)
-        <input type="password" name="senha" minlength="6" required>
+      <label class="block text-xs font-bold text-bistre uppercase tracking-wide">Senha (mínimo 6 caracteres)
+        <input type="password" name="senha" minlength="6" required
+               class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
       </label>
-      <div class="form__linha">
-        <label class="campo">CNPJ (opcional)
-          <input name="cnpj" maxlength="18" value="{{ d.cnpj or '' }}">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="block text-xs font-bold text-bistre uppercase tracking-wide">CNPJ (opcional)
+          <input name="cnpj" maxlength="18" value="{{ d.cnpj or '' }}"
+                 class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
         </label>
-        <label class="campo">Telefone
-          <input name="telefone" maxlength="20" value="{{ d.telefone or '' }}">
+        <label class="block text-xs font-bold text-bistre uppercase tracking-wide">Telefone
+          <input name="telefone" maxlength="20" value="{{ d.telefone or '' }}"
+                 class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
         </label>
       </div>
-      <div class="form__linha">
-        <label class="campo">Cidade
-          <input name="cidade" maxlength="100" required value="{{ d.cidade or '' }}">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <label class="sm:col-span-2 block text-xs font-bold text-bistre uppercase tracking-wide">Cidade
+          <input name="cidade" maxlength="100" required value="{{ d.cidade or '' }}"
+                 class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
         </label>
-        <label class="campo campo--curto">UF
-          <input name="estado" maxlength="2" minlength="2" required placeholder="SP" value="{{ d.estado or '' }}">
+        <label class="block text-xs font-bold text-bistre uppercase tracking-wide">UF
+          <input name="estado" maxlength="2" minlength="2" required placeholder="SP" value="{{ d.estado or '' }}"
+                 class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
         </label>
       </div>
-      <label class="campo">Endereço
-        <input name="endereco" value="{{ d.endereco or '' }}">
+      <label class="block text-xs font-bold text-bistre uppercase tracking-wide">Endereço
+        <input name="endereco" value="{{ d.endereco or '' }}"
+               class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">
       </label>
-      <label class="campo">Sobre a ONG
-        <textarea name="descricao" rows="3">{{ d.descricao or '' }}</textarea>
+      <label class="block text-xs font-bold text-bistre uppercase tracking-wide">Sobre a ONG
+        <textarea name="descricao" rows="3"
+                  class="mt-1.5 w-full bg-flax/10 border border-golden/30 rounded-xl px-4 py-2.5 text-sm text-bistre focus:outline-none focus:ring-2 focus:ring-moss">{{ d.descricao or '' }}</textarea>
       </label>
-      <button class="btn btn--bloco" type="submit">Cadastrar ONG</button>
+      <button class="w-full bg-moss hover:bg-moss-dark text-white font-bold py-3 rounded-xl shadow transition text-sm" type="submit">Cadastrar ONG</button>
     </form>
-    <p class="auth-card__links">Já tem cadastro? <a href="{{ url_for('auth.login_staff') }}">Entrar</a></p>
+    <p class="text-center text-sm text-bistre/70 mt-5">Já tem cadastro? <a class="text-moss font-bold hover:underline" href="{{ url_for('auth.login_staff') }}">Entrar</a></p>
   {% else %}
-    <h1>Criar conta</h1>
-    <form method="post" class="form">
-      <label class="campo">Nome
-        <input name="nome" maxlength="100" required autofocus>
+    <h1 class="mb-2 text-3xl font-bold text-bistre">Criar conta</h1>
+    <p class="mb-6 text-sm text-bistre/70">Crie sua conta para conversar com as ONGs.</p>
+    <form method="post" class="space-y-5">
+      <label class="block text-sm font-semibold text-bistre">Nome
+        <input class="mt-2 w-full rounded-xl border border-golden/30 bg-white px-4 py-3 text-sm text-bistre focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20" name="nome" maxlength="100" required autofocus>
       </label>
-      <label class="campo">E-mail
-        <input type="email" name="email" maxlength="255" required>
+      <label class="block text-sm font-semibold text-bistre">E-mail
+        <input class="mt-2 w-full rounded-xl border border-golden/30 bg-white px-4 py-3 text-sm text-bistre focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20" type="email" name="email" maxlength="255" required>
       </label>
-      <label class="campo">Telefone (opcional)
-        <input name="telefone" maxlength="20">
+      <label class="block text-sm font-semibold text-bistre">Telefone (opcional)
+        <input class="mt-2 w-full rounded-xl border border-golden/30 bg-white px-4 py-3 text-sm text-bistre focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20" name="telefone" maxlength="20">
       </label>
-      <label class="campo">Senha (mín. 6 caracteres)
-        <input type="password" name="senha" minlength="6" required>
+      <label class="block text-sm font-semibold text-bistre">Senha (mín. 6 caracteres)
+        <input class="mt-2 w-full rounded-xl border border-golden/30 bg-white px-4 py-3 text-sm text-bistre focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20" type="password" name="senha" minlength="6" required>
       </label>
-      <button class="btn btn--bloco" type="submit">Criar conta</button>
+      <button class="w-full rounded-full bg-moss px-6 py-3 font-semibold text-white shadow transition hover:bg-moss-dark" type="submit">Criar conta</button>
     </form>
-    <p class="auth-card__links">Já tem conta? <a href="{{ url_for('auth.login_user') }}">Entrar</a></p>
+    <p class="mt-6 text-sm text-bistre/70">Já tem conta? <a class="font-semibold text-moss underline hover:text-moss-dark" href="{{ url_for('auth.login_user') }}">Entrar</a></p>
   {% endif %}
 </section>
 {% endblock %}
