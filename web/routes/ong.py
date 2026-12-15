@@ -107,7 +107,7 @@ def dashboard():
                       (SELECT url FROM imagens_anuncios i WHERE i.anuncio_id = a.id
                         ORDER BY i.principal DESC, i.ordem LIMIT 1) AS imagem
                  FROM anuncios a WHERE a.ong_id = %s
-                ORDER BY a.data_publicacao DESC""",
+                ORDER BY a.data_publicacao ASC, a.id ASC""",
             (g.actor["id"],),
         )
     return render_template("ong_dashboard.html", aba=aba, anuncios=anuncios,
