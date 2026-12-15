@@ -1,10 +1,10 @@
 """Login, cadastro e logout."""
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 from psycopg2 import errors
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import execute, query
-from security import login_session, logout_session, safe_next
+from security import login_session, safe_next
 
 bp = Blueprint("auth", __name__)
 
@@ -31,12 +31,16 @@ def login_user():
 
 @bp.route("/cadastro", methods=["GET", "POST"])
 def register_user():
+    dados = {}
     if request.method == "POST":
         f = request.form
         nome, email = f.get("nome", "").strip(), f.get("email", "").strip().lower()
         senha, telefone = f.get("senha", ""), f.get("telefone", "").strip() or None
+        dados = {"nome": nome, "email": email, "telefone": telefone}
         if not nome or not email or len(senha) < 6:
             flash("Preencha nome, e-mail e uma senha com pelo menos 6 caracteres.", "erro")
+        elif f.get("aceite_termo") != "1":
+            flash("Para criar sua conta, é necessário aceitar o termo de responsabilidade.", "erro")
         else:
             try:
                 row = execute(
@@ -49,7 +53,7 @@ def register_user():
                 return redirect(url_for("public.home"))
             except errors.UniqueViolation:
                 flash("Já existe uma conta com esse e-mail.", "erro")
-    return render_template("register.html", tipo="user")
+    return render_template("register.html", tipo="user", dados=dados)
 
 
 # ---------- 2. Login (ONGs / Admins) ----------
@@ -124,5 +128,5 @@ def register_ong():
 
 @bp.route("/sair")
 def logout():
-    logout_session()
+    session.clear()
     return redirect(url_for("public.home"))
