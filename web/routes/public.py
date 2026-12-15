@@ -9,6 +9,11 @@ bp = Blueprint("public", __name__)
 STATUS_PUBLICOS = ("disponivel", "reservado")
 
 
+@bp.route("/termo-responsabilidade")
+def termo_adocao():
+    return render_template("termo_adocao.html")
+
+
 def _int(valor):
     try:
         return int(valor)
@@ -19,7 +24,16 @@ def _int(valor):
 # ---------- 3. Home ----------
 @bp.route("/")
 def home():
-    return render_template("home.html")
+    stats = query(
+        """SELECT
+               (SELECT count(*) FROM anuncios
+                 WHERE status IN ('disponivel', 'reservado')) AS disponiveis,
+               (SELECT count(*) FROM anuncios WHERE status = 'adotado') AS adotados,
+               (SELECT count(*) FROM ongs WHERE status_verificacao = 'verificada') AS ongs,
+               (SELECT count(*) FROM users WHERE status = 'ativo') AS usuarios"""
+        , one=True,
+    )
+    return render_template("home.html", stats=stats)
 
 
 # ---------- 4. Busca ----------
@@ -93,7 +107,7 @@ def api_anuncios():
               FROM anuncios an
               JOIN ongs o ON o.id = an.ong_id
              WHERE {' AND '.join(where)}
-             ORDER BY an.data_publicacao DESC, an.id DESC
+             ORDER BY an.data_publicacao ASC, an.id ASC
              LIMIT %s OFFSET %s""",
         params + [limit + 1, offset],
     )
