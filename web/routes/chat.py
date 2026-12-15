@@ -1,25 +1,3 @@
-"""Chat entre usuários e ONGs (página do usuário + API JSON usada também pela ONG)."""
-from flask import Blueprint, abort, flash, g, jsonify, redirect, render_template, request, url_for
-
-from db import execute, query, tx
-from security import require
-
-bp = Blueprint("chat", __name__)
-
-MAX_MSG = 2000
-
-
-def _chat_row(chat_id):
-    return query(
-        """SELECT c.id, c.status, c.user_id, c.anuncio_id, a.ong_id, a.nome_animal,
-                  u.nome AS user_nome, o.nome AS ong_nome
-             FROM chat c
-             JOIN anuncios a ON a.id = c.anuncio_id
-             JOIN users u ON u.id = c.user_id
-             JOIN ongs o ON o.id = a.ong_id
-            WHERE c.id = %s""",
-        (chat_id,), one=True,
-    )
 
 
 def _can_access(c):
